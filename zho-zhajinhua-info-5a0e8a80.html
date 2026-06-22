@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>炸金花 · 经典纸牌游戏信息站</title>
+  <style>
+    /* 米白背景 · 文章排版 */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body {
+      background: #f9f6f0;
+      font-family: 'Georgia', 'Noto Serif SC', 'Source Han Serif', 'Songti SC', serif;
+      color: #2b2b2b;
+      line-height: 1.75;
+      padding: 2rem 1.5rem;
+    }
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      background: #fefcf9;
+      border-radius: 24px;
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.04);
+      padding: 2.5rem 2rem 3rem;
+    }
+    @media (min-width: 640px) {
+      .container {
+        padding: 3.5rem 3rem;
+      }
+    }
+    h1, h2, h3 {
+      font-weight: 500;
+      letter-spacing: 0.02em;
+      color: #1e1e1e;
+    }
+    h1 {
+      font-size: 2.4rem;
+      border-left: 6px solid #c7a86b;
+      padding-left: 1.2rem;
+      margin-bottom: 1rem;
+      line-height: 1.2;
+    }
+    h2 {
+      font-size: 1.6rem;
+      margin: 2.2rem 0 1rem 0;
+      padding-bottom: 0.4rem;
+      border-bottom: 1px solid #e5ddd0;
+    }
+    h3 {
+      font-size: 1.2rem;
+      margin: 1.2rem 0 0.6rem;
+    }
+    p {
+      margin-bottom: 1rem;
+      text-align: justify;
+    }
+    /* 引用块 / 提示框 */
+    .insight-box {
+      background: #f4efe6;
+      border-left: 5px solid #c7a86b;
+      padding: 1.2rem 1.6rem;
+      margin: 1.8rem 0;
+      border-radius: 0 12px 12px 0;
+      font-style: normal;
+      color: #3a3a3a;
+    }
+    .insight-box p:last-child {
+      margin-bottom: 0;
+    }
+    .tip-card {
+      background: #f5f0e8;
+      border-radius: 16px;
+      padding: 1.5rem 1.8rem;
+      margin: 1.4rem 0;
+      box-shadow: inset 0 1px 3px rgba(0,0,0,0.02);
+    }
+    .tip-card p {
+      margin-bottom: 0.5rem;
+    }
+    .tip-card p:last-child {
+      margin-bottom: 0;
+    }
+    /* 信息卡片网格 */
+    .card-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.6rem;
+      margin: 2rem 0 1.5rem;
+    }
+    @media (min-width: 600px) {
+      .card-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+    .card {
+      background: #faf7f2;
+      border: 1px solid #e8e0d5;
+      border-radius: 20px;
+      padding: 1.6rem 1.5rem;
+      transition: box-shadow 0.2s;
+    }
+    .card:hover {
+      box-shadow: 0 4px 16px rgba(0,0,0,0.04);
+    }
+    .card h3 {
+      font-size: 1.2rem;
+      margin-top: 0;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      border: none;
+      padding: 0;
+    }
+    .card h3 span {
+      background: #c7a86b;
+      color: #fefcf9;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+    .card p {
+      font-size: 0.95rem;
+      margin-bottom: 0.4rem;
+      text-align: left;
+    }
+    .card ul {
+      margin: 0.5rem 0 0 1.2rem;
+      padding: 0;
+      list-style: none;
+    }
+    .card ul li {
+      position: relative;
+      padding-left: 1.2rem;
+      margin-bottom: 0.3rem;
+      font-size: 0.93rem;
+    }
+    .card ul li::before {
+      content: "•";
+      color: #c7a86b;
+      font-weight: bold;
+      position: absolute;
+      left: 0;
+    }
+    /* 自然链接 */
+    .natural-link {
+      color: #8b6f42;
+      text-decoration: none;
+      border-bottom: 1px dotted #c7a86b;
+      transition: border 0.15s, color 0.15s;
+    }
+    .natural-link:hover {
+      color: #5c4a2b;
+      border-bottom: 1px solid #8b6f42;
+    }
+    a {
+      color: #8b6f42;
+    }
+    .hero-sub {
+      font-size: 1rem;
+      color: #6b5e4e;
+      margin-top: -0.2rem;
+      margin-bottom: 2rem;
+      letter-spacing: 0.3px;
+    }
+    hr {
+      border: none;
+      border-top: 1px solid #e5ddd0;
+      margin: 2.2rem 0 1.2rem;
+    }
+    small {
+      color: #8f8476;
+      font-size: 0.85rem;
+      display: block;
+      margin-top: 2rem;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+
+  <!-- 主视觉 / 标题区 -->
+  <h1>炸金花 · 纸牌博弈的稳定入口</h1>
+  <p class="hero-sub">一副牌，三张手牌，从规则到判断——知识型介绍</p>
+
+  <!-- 自然引入段落，包含链接 -->
+  <p>
+    在中文纸牌游戏中，<a href="https://zho-zhajinhua.com" class="natural-link">炸金花</a> 
+    一直以简洁的规则和富有策略的比牌过程吸引着大量爱好者。它既不同于扑克中的德州，也不完全等同于梭哈，而是独有一种介于运气与判断之间的节奏。下文从牌型体系、典型应用场景以及适合人群三个角度，梳理这款游戏的基础面貌。
+  </p>
+
+  <!-- 用途卡片：两个主要方向 -->
+  <h2>用途卡片 · 稳定场景</h2>
+  <div class="card-grid">
+    <div class="card">
+      <h3><span>①</span> 休闲聚会</h3>
+      <p>三五好友围坐，不需要复杂道具，一副标准扑克即可开始。炸金花在熟人局中常充当「暖场」角色：局数短、参与门槛低，随时可以暂停或轮换。</p>
+      <ul>
+        <li>适合4–6人，每局约3–8分钟</li>
+        <li>无需固定座位，可快速重新分组</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3><span>②</span> 策略训练</h3>
+      <p>对概率、心理博弈感兴趣的玩家，会将炸金花作为观察对手与计算赔率的练习场。底牌组合虽少，但跟注、加注与弃牌的决策链条依然丰富。</p>
+      <ul>
+        <li>锻炼风险判断与表情管理</li>
+        <li>适合作为入门级博弈分析案例</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- 适合人群（信息卡片式） -->
+  <h2>适合人群</h2>
+  <div class="card-grid">
+    <div class="card">
+      <h3><span>🔹</span> 新手玩家</h3>
+      <p>规则十分钟内可讲清，不需要记忆大量手牌组合。从认清豹子、同花顺到顺子，即可开始第一局。</p>
+    </div>
+    <div class="card">
+      <h3><span>🔹</span> 休闲娱乐者</h3>
+      <p>更看重社交氛围而非胜负。炸金花天然带有随机性，容易制造轻松谈资，适合非严肃场合。</p>
+    </div>
+    <div class="card">
+      <h3><span>🔹</span> 博弈爱好者</h3>
+      <p>虽然结构简单，但诈唬（bluff）空间充足。翻牌前与翻牌后的决策逻辑，可作为小样本博弈的研究切片。</p>
+    </div>
+    <div class="card">
+      <h3><span>🔹</span> 文化关注者</h3>
+      <p>炸金花在流行影视、网络语汇中频繁出现（如“豹子”“金花”），理解其梗概能更好地参与相关话题。</p>
+    </div>
+  </div>
+
+  <!-- 知识性引用块 / 提示框 -->
+  <div class="insight-box">
+    <p><strong>▎ 牌型简记</strong> · 豹子（AAA）＞ 同花顺（AKQ同花）＞ 金花（同花）＞ 顺子（不同花）＞ 对子 ＞ 单张。注意：A23 在部分规则中算作最小顺子，也有场合当作特殊顺处理，建议局前约定。</p>
+  </div>
+
+  <!-- 自然链接段落（句子内嵌入链接） -->
+  <p>
+    若想进一步了解牌型概率、常见变体规则或者线上对战环境，可参考 
+    <a href="https://zho-zhajinhua.com" class="natural-link">炸金花</a> 的专题介绍。
+    该页面从游戏起源到数值分布均有整理，适合作为稳定的知识入口。
+  </p>
+
+  <!-- 提示框 / FAQ 摘要风格 -->
+  <div class="tip-card">
+    <h3 style="border:none; margin:0 0 0.4rem 0; font-size:1.1rem;">📌 常见疑问摘要</h3>
+    <p><strong>Q：炸金花需要特殊扑克吗？</strong> 不需要。普通54张扑克去掉大小王，52张正常使用。</p>
+    <p><strong>Q：人数上限是多少？</strong> 一般2–8人，6人左右节奏最佳。超过8人建议分桌或调整底注结构。</p>
+    <p><strong>Q：同花与顺子哪个概率更低？</strong> 同花（金花）出现概率约5.1%，顺子约3.3%，顺子更稀有，但豹子最罕见（约0.24%）。</p>
+  </div>
+
+  <!-- 收束段落 -->
+  <p>
+    总体而言，<a href="https://zho-zhajinhua.com" class="natural-link">炸金花</a> 
+    是一款兼顾运气与判断的短局纸牌游戏。对于希望快速上手、了解牌型层次或寻找聚会活动的玩家，它提供了一个低门槛、高灵活度的选择。无论是线下面对面交流，还是通过线上平台熟悉规则，保持对基本概率的认知和对局面的冷静评估，都是参与其中的稳定支点。
+  </p>
+
+  <hr>
+  <small>内容基于通用规则整理 · 仅供文化参考 · 页面排版采用信息卡片与文章排版</small>
+</div>
+</body>
+</html>
