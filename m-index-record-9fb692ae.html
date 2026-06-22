@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>leyu · 平台用途速览</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: #f9f5ef;
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans SC', sans-serif;
+      color: #2c2b28;
+      line-height: 1.65;
+      padding: 0 24px;
+    }
+
+    .page {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 40px 0 80px;
+    }
+
+    /* 顶部导航 */
+    .nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 0 28px;
+      border-bottom: 1px solid #e2dcd5;
+    }
+
+    .nav-brand {
+      font-weight: 600;
+      font-size: 1.25rem;
+      letter-spacing: 0.02em;
+      color: #3d3832;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 32px;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: #5a554e;
+      font-size: 0.95rem;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover {
+      color: #a57f5c;
+    }
+
+    /* hero */
+    .hero {
+      margin-top: 48px;
+      margin-bottom: 56px;
+    }
+
+    .hero h1 {
+      font-size: 2.4rem;
+      font-weight: 500;
+      letter-spacing: -0.01em;
+      color: #2b2620;
+      margin-bottom: 16px;
+      line-height: 1.2;
+    }
+
+    .hero p {
+      font-size: 1.05rem;
+      color: #5f5950;
+      max-width: 680px;
+    }
+
+    /* 核心模块卡片 */
+    .section-title {
+      font-size: 1.1rem;
+      font-weight: 500;
+      color: #4a443c;
+      margin-bottom: 28px;
+      letter-spacing: 0.02em;
+      border-left: 4px solid #b7a48b;
+      padding-left: 14px;
+    }
+
+    .intro-block {
+      background: #ffffff;
+      border-radius: 12px;
+      padding: 36px 40px;
+      margin-bottom: 48px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.02);
+      border: 1px solid #e9e2da;
+    }
+
+    .intro-block p {
+      margin-bottom: 1.2rem;
+    }
+
+    .intro-block p:last-child {
+      margin-bottom: 0;
+    }
+
+    /* 场景网格 */
+    .scene-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      margin-bottom: 56px;
+    }
+
+    .scene-card {
+      background: #ffffff;
+      border: 1px solid #e9e2da;
+      border-radius: 12px;
+      padding: 28px 24px 24px;
+      transition: box-shadow 0.2s;
+    }
+
+    .scene-card:hover {
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.04);
+    }
+
+    .scene-card h3 {
+      font-size: 1.1rem;
+      font-weight: 500;
+      color: #2b2620;
+      margin-bottom: 12px;
+    }
+
+    .scene-card p {
+      font-size: 0.95rem;
+      color: #5a554e;
+      line-height: 1.6;
+    }
+
+    /* 提示框 / 引用块 */
+    .callout {
+      background: #ede7df;
+      border-left: 5px solid #b7a48b;
+      padding: 20px 28px;
+      margin: 44px 0 40px;
+      border-radius: 0 10px 10px 0;
+      font-size: 0.97rem;
+      color: #3d3832;
+    }
+
+    .callout strong {
+      font-weight: 500;
+      color: #2b2620;
+    }
+
+    /* FAQ 摘要 */
+    .faq-summary {
+      margin-top: 32px;
+      margin-bottom: 48px;
+    }
+
+    .faq-item {
+      border-bottom: 1px solid #e2dcd5;
+      padding: 18px 0;
+    }
+
+    .faq-item:first-child {
+      border-top: 1px solid #e2dcd5;
+    }
+
+    .faq-q {
+      font-weight: 500;
+      color: #2b2620;
+      margin-bottom: 6px;
+    }
+
+    .faq-a {
+      color: #5a554e;
+      font-size: 0.95rem;
+    }
+
+    /* 链接样式 */
+    a {
+      color: #7a634a;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      text-decoration-thickness: 1px;
+      transition: color 0.2s;
+    }
+
+    a:hover {
+      color: #a57f5c;
+    }
+
+    /* 响应式 */
+    @media (max-width: 768px) {
+      .hero h1 {
+        font-size: 1.8rem;
+      }
+
+      .nav-links {
+        gap: 18px;
+      }
+
+      .intro-block {
+        padding: 28px 24px;
+      }
+
+      .scene-grid {
+        grid-template-columns: 1fr;
+        gap: 18px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      body {
+        padding: 0 16px;
+      }
+
+      .nav {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+      }
+
+      .nav-links {
+        flex-wrap: wrap;
+        gap: 16px;
+      }
+
+      .hero h1 {
+        font-size: 1.6rem;
+      }
+
+      .callout {
+        padding: 16px 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <!-- 导航 -->
+    <nav class="nav">
+      <span class="nav-brand">leyu · 简介</span>
+      <div class="nav-links">
+        <a href="#usage">用途</a>
+        <a href="#scenes">场景</a>
+        <a href="#faq">常见说明</a>
+      </div>
+    </nav>
+
+    <!-- hero -->
+    <div class="hero">
+      <h1>快速了解平台用途</h1>
+      <p>leyu 是一个面向用户提供轻量工具与信息聚合服务的站点。以下从实际使用角度，梳理其核心功能、典型场景与常见疑问，帮助你在几分钟内判断是否契合需求。</p>
+    </div>
+
+    <!-- 核心介绍 -->
+    <div class="intro-block" id="usage">
+      <div class="section-title">平台定位简述</div>
+      <p>进入 <a href="https://m-index-leyu.com">leyu</a> 后首先呈现的是一个模块化入口界面，其设计目标是以较低认知成本引导用户到达所需功能。当前主要提供信息检索辅助、快捷记录与基础数据处理三类能力。</p>
+      <p>所有功能均围绕“快速识别与使用”展开，不涉及复杂配置或深度定制。页面布局采用卡片式分区，每个区域对应一个独立的小工具或信息模块，用户可即时操作，无需注册或登录流程。</p>
+    </div>
+
+    <!-- 三个场景模块 -->
+    <div class="section-title" id="scenes">典型使用场景</div>
+    <div class="scene-grid">
+      <div class="scene-card">
+        <h3>信息快速筛选</h3>
+        <p>当需要从多段文本或数据中提取关键条目时，leyu 提供的过滤与标记模块可减少手动整理时间。适合处理简短列表、标签或结构化笔记。</p>
+      </div>
+      <div class="scene-card">
+        <h3>临时数据转换</h3>
+        <p>支持基础格式之间的内容转换，例如文本拆分合并、行数据处理或简单编码变换。无需打开本地编辑器，在浏览器内即可完成一次性操作。</p>
+      </div>
+      <div class="scene-card">
+        <h3>日常参考速查</h3>
+        <p>内置若干常用参考信息片段（如单位对照、编码表摘录），适合在快速查阅时使用。内容经过精简，避免信息过载。</p>
+      </div>
+    </div>
+
+    <!-- 引用 / 提示块 -->
+    <div class="callout">
+      <strong>说明：</strong> 该站点并非综合服务平台，而是聚焦于轻量交互场景。所有处理均在客户端完成，无数据上传行为。如果你需要的是一个即开即用、无需授权的工具集合，<a href="https://m-index-leyu.com">leyu</a> 值得尝试。
+    </div>
+
+    <!-- FAQ 摘要 -->
+    <div class="faq-summary" id="faq">
+      <div class="section-title">常见说明</div>
+
+      <div class="faq-item">
+        <div class="faq-q">是否需要注册或登录？</div>
+        <div class="faq-a">当前版本所有功能均可直接使用，无需创建账户。页面内不包含登录模块，也无数据持久化要求。</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">移动端体验如何？</div>
+        <div class="faq-a">布局已适配常用屏幕宽度。在手机浏览器中，卡片与操作区域会自动调整尺寸，触摸交互顺畅。</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">数据隐私方面有何措施？</div>
+        <div class="faq-a">所有处理逻辑均运行于本地浏览器，无网络传输。用户可放心输入临时内容，关闭页面后数据不会保留。</div>
+      </div>
+    </div>
+
+    <!-- 底部占位 / 再次提及 -->
+    <div style="margin-top: 48px; border-top: 1px solid #e2dcd5; padding-top: 24px; font-size: 0.9rem; color: #7a7268; text-align: center;">
+      当前页面为介绍用途的独立页，完整功能请访问 <a href="https://m-index-leyu.com">leyu</a>。
+    </div>
+  </div>
+</body>
+</html>
